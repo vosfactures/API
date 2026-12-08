@@ -284,7 +284,8 @@ curl https://votrecompte.vosfactures.fr/invoices.json
 "exchange_kind" : "" - Source du taux de change utilisé en cas de conversion ("ecb" pour la Banque Centrale Européenne, "nbp" pour la Banque Nationale de Pologne, "cbr" pour la Banque Centrale de Russie, "nbu" pour la Banque Nationale d'Ukraine, "nbg" pour la Banque Nationale de Géorgie, "nbt" Banque Nationale Tchèque, "own" pour un taux propre)
 "exchange_currency_rate" : "" - Taux de change personnalisé (à utiliser uniquement si le paramètre "exchange_kind" est égal à "own")
 "exchange_note" : "" - Note générée automatiquement sur le taux de change appliqué et le montant de tva converti. Dans le cas de taux de change personnalisé, vous devez fournir votre propre note. 
-"title" : "" - Objet (attention, en json vous devez envoyer ce paramètre comme ceci:  "additional_fields": {"title":"contenu de l'objet"} lors de la création d'un document de facturation). 
+"title" : "" - Objet (attention, en json vous devez envoyer ce paramètre comme ceci:  "additional_fields": {"title":"contenu de l'objet"} lors de la création d'un document de facturation).
+“vat_type” : "" - Type de TVA (facturation électronique française) applicable à la facture.
 "description":"" - Informations spécifiques
 "conditional_notes" : "" - Mentions spécifiques (ajoutées automatiquement selon les critères définis dans les Paramètres du compte (https://aide.vosfactures.fr/109954556-Ventes-en-ligne-Mentions-sp-cifiques) 
 "description_long" : "" - Texte additionnel (imprimé sur la page suivante)
@@ -297,6 +298,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json
    		"product_id" : "1" - ID du produit
    		"name" : "Produit A" - nom du produit 
 		"description" : "" - description du produit
+		"vatex_code" : "" - code VATEX du produit ((facturation électronique française)
         "use_eco_tax" - pour indiquer le montant unitaire d'une éco-taxe (éco-contribution) 
         "eco_tax_net" -  montant unitaire HT de l'éco-taxe inclus dans le prix de vente du produit
    		"code" : "" - Référence du produit
