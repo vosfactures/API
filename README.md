@@ -298,7 +298,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json
    		"product_id" : "1" - ID du produit
    		"name" : "Produit A" - nom du produit 
 		"description" : "" - description du produit
-		"vatex_code" : "" - code VATEX du produit ((facturation électronique française)
+		"vatex_code" : "" - code VATEX du produit (facturation électronique française)
         "use_eco_tax" - pour indiquer le montant unitaire d'une éco-taxe (éco-contribution) 
         "eco_tax_net" -  montant unitaire HT de l'éco-taxe inclus dans le prix de vente du produit
    		"code" : "" - Référence du produit
@@ -449,6 +449,16 @@ Dans le cadre de la facturation électronique française, voici les états attri
 Certains statuts doivent être envoyés avec un ou des motifs (`reasons`) identifiés par un code ou en cas de motif libre par la valeur "AUTRE" dont le texte doit être indiqué (`reasons_note`). Par exemple :
 ```shell
 { “status”: “part_approved”, “reasons”: “AUTRE,QTE_ERR”, “reason_note”: “autre raison” }
+```
+
+Champ : `vat_type`- Type de TVA (e-facturation française)
+```shell
+	"standard_rate" - Taux normal
+	"reverse_charge" - Autoliquidation
+	"intra_community_supply" - Livraison intracommunautaire
+	"export_outside_eu" - Exportation hors UE
+	"outside_vat_scope" - Non soumis à la TVA
+	"vat_exemption" - Exonération de TVA
 ```
 
 Champ : `discount_kind` - Type de réduction
