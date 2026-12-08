@@ -34,7 +34,7 @@ Grâce à l'API de VosFactures, vous pouvez créer automatiquement des factures 
 		+ [Envoyer une facture par email](#send)
   		+ [Liens vers l'aperçu de la facture et le téléchargement en PDF](#view_url) 
   	+ [Création](#issue)
-		+ [Créer un nouveau document](#create)
+		+ [Créer un nouveau document de facturation](#create)
 		+ [Créer une nouvelle facture (version rapide)](#create2)
 		+ [Créer une facture avec réduction](#create3a)
 		+ [Créer une facture avec sous-total](#create3b)
@@ -729,7 +729,8 @@ Par exemple, pour un token égal à `HBO3Npx2OzSW79RQL7XV2`, le PDF sera accessi
 
 <b>Créer un nouveau document (ex : facture)</b>
 
-Ci-dessous un exemple d'appel API pour la création d'une facture de vente avec un nouveau département vendeur, un nouveau client, et deux nouveaux produits. 
+Ci-dessous des exemples d'appel API pour la création d'une facture de vente avec un nouveau département vendeur, un nouveau client, et deux nouveaux produits. 
+<b>Facture B2B soumis à l'e-invoicing  en France (taux de tva normaux) :</b>
 
 ```shell
 curl https://votrecompte.vosfactures.fr/invoices.json \
@@ -747,9 +748,35 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 			"seller_tax_no": "FR5252445767", 
 			"buyer_name": "Client Untel",
 			"buyer_tax_no": "FR45362780010",
+			"vat_type": "standard_rate",
 			"positions":[
-				{"name":"Produit A1", "tax":23, "total_price_gross":10.23, "quantity":1},
-				{"name":"Produit A2", "tax":0, "total_price_gross":50, "quantity":3}
+				{"name":"Produit A1", "tax":20, "total_price_gross":10.20, "quantity":1},
+				{"name":"Produit A2", "tax":5.5, "total_price_gross":50, "quantity":3}
+			]		
+		}}'
+```
+<b>Facture B2B soumis à l'e-invoicing  en France (taux de tva non standards) :</b>
+
+```shell
+curl https://votrecompte.vosfactures.fr/invoices.json \
+  	-H 'Accept: application/json' \
+	-H 'Content-Type: application/json' \
+	-d '{
+	  	"api_token": "API_TOKEN",
+	  	"invoice": {
+			"kind":"vat", 
+			"number": null, 
+			"sell_date": "2013-01-16", 
+			"issue_date": "2013-01-16", 
+			"payment_to": "2013-01-23",
+			"seller_name": "Société Chose", 
+			"seller_tax_no": "FR5252445767", 
+			"buyer_name": "Client Untel",
+			"buyer_tax_no": "FR45362780010",
+			"vat_type": "intra_community_supply",
+			"positions":[
+				{"name":"Produit A1", "tax":0, "total_price_gross":500, "quantity":1, “vatex_code”: “VATEX-EU-IC”},
+				{"name":"Produit A2", "tax":0, "total_price_gross":400, "quantity":3, “vatex_code”: “VATEX-EU-IC”}
 			]		
 		}}'
 ```
@@ -864,7 +891,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 			]
 	    }}'
 ```
-
+ 
 
 <a name="create2"></a>
 <b>Créer une nouvelle facture (version rapide)</b></br>
