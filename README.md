@@ -727,9 +727,9 @@ Par exemple, pour un token égal à `HBO3Npx2OzSW79RQL7XV2`, le PDF sera accessi
 
 <a name="create"></a>
 
-<b>Créer un nouveau document (ex : facture)</b>
+<b>Créer un nouveau document de facturation</b>
 
-Ci-dessous des exemples d'appel API pour la création d'une facture de vente avec un nouveau département vendeur, un nouveau client, et deux nouveaux produits. 
+Ci-dessous des exemples d'appel API pour la création d'une facture de vente avec un nouveau département vendeur, un nouveau client, et deux nouveaux produits. </br>
 <b>Facture B2B soumis à l'e-invoicing  en France (taux de tva normaux) :</b>
 
 ```shell
