@@ -312,7 +312,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json
    		"price_gross" : "72,57" - prix unitaire TTC (calculé automatiquement si non indiqué)
    		"total_price_net" : "59,00" - total HT (calculé automatiquement si non indiqué)
    		"total_price_gross" : "72,57" - total TTC
-         "kind":"text_separator" - pour insérer une ligne de texte (voir exemple plus bas)
+        "kind":"text_separator" - pour insérer une ligne de texte (voir exemple plus bas)
 		"kind":"subtotal" - pour insérer un sous-total (voir exemple plus bas)
 "hide_tax" : "1" - Montant TTC uniquement (ne pas afficher de montant HT ni de taxe) (attention, en json vous devez envoyer ce paramètre comme ceci:  "additional_fields": {"hide_tax":"1"} lors de la création d'un document de facturation)
 "tax_split": "" - résumé des différents taux de taxe : paramètres renvoyés lors du téléchargement d'une facture
@@ -729,7 +729,7 @@ Par exemple, pour un token égal à `HBO3Npx2OzSW79RQL7XV2`, le PDF sera accessi
 
 <b>Créer un nouveau document de facturation</b>
 
-Ci-dessous des exemples d'appel API pour la création d'une facture de vente avec un nouveau département vendeur, un nouveau client, et deux nouveaux produits. </br>
+Ci-dessous des exemples d'appel API pour la création d'une facture de vente simplifiée avec un nouveau client, et deux nouveaux produits. </br>
 <b>Facture B2B soumis à l'e-invoicing  en France (taux de tva normaux) :</b>
 
 ```shell
@@ -741,13 +741,19 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 	  	"invoice": {
 			"kind":"vat", 
 			"number": null, 
-			"sell_date": "2013-01-16", 
-			"issue_date": "2013-01-16", 
+			"issue_date": "2013-01-16",
+			"sell_date": "2013-01-16",
 			"payment_to": "2013-01-23",
-			"seller_name": "Société Chose", 
-			"seller_tax_no": "FR5252445767", 
-			"buyer_name": "Client Untel",
-			"buyer_tax_no": "FR45362780010",
+			"seller_name": "Société Chose",
+			"seller_tax_no_kind" : "SIREN", 
+			"seller_tax_no": "52445767",
+			"seller_tva_number": "FR6552445767",
+			"buyer_name": "Société ABC",
+		   	"buyer_tax_no_kind" : "SIREN",
+			"buyer_tax_no": "362780010",
+			"buyer_tva_number": "FR45362780010",
+			"buyer_country" : "FR"
+			"transaction_type": "goods",
 			"vat_type": "standard_rate",
 			"positions":[
 				{"name":"Produit A1", "tax":20, "total_price_gross":10.20, "quantity":1},
@@ -766,13 +772,18 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 	  	"invoice": {
 			"kind":"vat", 
 			"number": null, 
-			"sell_date": "2013-01-16", 
-			"issue_date": "2013-01-16", 
+			"issue_date": "2013-01-16",
+			"sell_date": "2013-01-16",
 			"payment_to": "2013-01-23",
-			"seller_name": "Société Chose", 
-			"seller_tax_no": "FR5252445767", 
-			"buyer_name": "Client Untel",
-			"buyer_tax_no": "FR45362780010",
+			"seller_name": "Société Chose",
+			"seller_tax_no_kind" : "SIREN", 
+			"seller_tax_no": "52445767",
+			"seller_tva_number": "FR6552445767",
+			"buyer_name": "Société ABC",
+		   	"buyer_tax_no_kind" : "TVA",
+			"buyer_tax_no": "BE45362710",
+			"buyer_country" : "BE",
+			"transaction_type": "goods",
 			"vat_type": "intra_community_supply",
 			"positions":[
 				{"name":"Produit A1", "tax":0, "total_price_gross":500, "quantity":1, “vatex_code”: “VATEX-EU-IC”},
@@ -780,6 +791,26 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 			]		
 		}}'
 ```
+<b>Facture hors facturation électronique :</b>
+curl https://votrecompte.vosfactures.fr/invoices.json \
+  	-H 'Accept: application/json' \
+	-H 'Content-Type: application/json' \
+	-d '{
+	  	"api_token": "API_TOKEN",
+	  	"invoice": {
+			"kind":"vat", 
+			"number": null, 
+			"sell_date": "2013-01-16", 
+			"issue_date": "2013-01-16", 
+			"payment_to": "2013-01-23",
+			"seller_name": "Société Chose", 
+			"seller_tax_no": "5252445767", 
+			"buyer_name": "Client Untel",
+			"positions":[
+				{"name":"Produit A1", "tax":23, "total_price_gross":10.23, "quantity":1},
+				{"name":"Produit A2", "tax":0, "total_price_gross":50, "quantity":3}
+			]		
+		}}'
 
 </br><b>Remarques importantes</b></br></br>
 <b>Coordonnées vendeur</b></br>
