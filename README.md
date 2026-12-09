@@ -730,7 +730,7 @@ Par exemple, pour un token égal à `HBO3Npx2OzSW79RQL7XV2`, le PDF sera accessi
 <b>Créer un nouveau document de facturation</b>
 
 Ci-dessous des exemples d'appel API pour la création d'une facture de vente simplifiée avec un nouveau client, et deux nouveaux produits. </br>
-<b>Facture B2B soumis à l'e-invoicing  en France (taux de tva normaux) :</b>
+<b>Facture B2B soumis à la facturation électronique en France (taux de tva normaux) :</b>
 
 ```shell
 curl https://votrecompte.vosfactures.fr/invoices.json \
@@ -761,7 +761,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 			]		
 		}}'
 ```
-<b>Facture B2B soumis à l'e-invoicing  en France (taux de tva non standards) :</b>
+<b>Facture B2B soumis à la facturation électronique en France (taux de tva non standards) :</b>
 
 ```shell
 curl https://votrecompte.vosfactures.fr/invoices.json \
@@ -792,6 +792,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 		}}'
 ```
 <b>Facture hors facturation électronique :</b>
+```shell
 curl https://votrecompte.vosfactures.fr/invoices.json \
   	-H 'Accept: application/json' \
 	-H 'Content-Type: application/json' \
@@ -811,6 +812,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 				{"name":"Produit A2", "tax":0, "total_price_gross":50, "quantity":3}
 			]		
 		}}'
+```
 
 </br><b>Remarques importantes</b></br></br>
 <b>Coordonnées vendeur</b></br>
