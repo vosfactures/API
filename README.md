@@ -51,7 +51,9 @@ Grâce à l'API de VosFactures, vous pouvez créer automatiquement des factures 
   	  	+ [Créer une facture d'achat (dépense)](#expense)
   	+ [Modification et Suppression](#edit)
 		+ [Modifier une facture](#update)
+  		+ [Modifier le type de TVA d'une facture](#eupdate)
 		+ [Modifier un produit listé sur une facture](#update2)
+		+ [Modifier le code VATEX d'un produit listé sur une facture](#eupdate2)
 		+ [Supprimer un produit listé sur une facture](#update3)
 		+ [Ajouter un produit sur une facture](#update4)
 		+ [Changer l'état d'une facture](#status)
@@ -1501,7 +1503,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json \
 
 <a name="update"></a>
 <b>Modifier une facture</b>
-
+Exemple : modifier le nom du client
 ```shell
 curl https://votrecompte.vosfactures.fr/invoices/111.json \
 	-X PUT \
@@ -1512,6 +1514,24 @@ curl https://votrecompte.vosfactures.fr/invoices/111.json \
 		"invoice": {
 			"buyer_name": "Nouveau nom du client"
 		}
+	}'
+```
+<a name="eupdate"></a>
+<b>Modifier le type de TVA d'une facture électronique</b>
+Attention pensez à modifier aussi le(s) code(s) VATEX des produits associé(s) au nouveau type de TVA choisi. Si le nouveau type est "Taux standard", tous les codes VATEX des produits seront supprimés (le paramètre "additional_fields" retourné aura pour valeur: {"vatex_code": null}). 
+```shell
+curl https://votrecompte.vosfactures.fr/invoices/111.json \
+	-X PUT \
+	-H 'Accept: application/json' \ 
+	-H 'Content-Type: application/json' \  
+	-d '{
+		"api_token": "API_TOKEN",
+		"invoice": {
+		  “vat_type”: “intra_community_supply”,
+      “positions”: [
+        { “id”: POSITION_ID, “vatex_code”: “VATEX-EU-IC” }	
+		 ]
+	  }
 	}'
 ```
 
@@ -1532,7 +1552,25 @@ curl https://votrecompte.vosfactures.fr/invoices/111.json \
         }
     }'
 ```
-    
+<a name="eupdate2"></a>
+<b>Modifier le code VATEX d'un produit listé sur une facture</b></br>
+
+Il faut spécifier l'ID du produit. 
+
+```shell
+curl https://votrecompte.vosfactures.fr/invoices/111.json \
+    -X PUT \
+    -H 'Accept: application/json' \
+    -H 'Content-Type: application/json' \
+    -d '{
+        "api_token": "API_TOKEN",
+        "invoice": {
+            "positions": [{"id":32649087, “vatex_code”: “VATEX-EU-135-1”}]
+        }
+    }'
+```
+
+	
 <a name="update3"></a>
 <b>Supprimer un produit listé sur une facture</b></br> 
 
