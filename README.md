@@ -205,6 +205,7 @@ curl https://votrecompte.vosfactures.fr/invoices.json
 "user_id" : "" - numéro ID de l'utilisateur ayant créé le document (en cas de compte Multi-utilisateurs : https://aide.vosfactures.fr/2703898-Multi-utilisateurs-cr-ation-fonctions-et-restrictions)
 "issue_date" : "2013-01-16" - date de création 
 "place" : "Paris" - lieu de création
+“delivery_date” : "" - date de livraison (à envoyer avec le paramètre “use_delivery_date”: true)
 "sell_date" : "2013-01-16" - date additionnelle (ex: date de vente) : date complète ou juste mois et année:YYYY-MM. Pour ne pas faire apparaître cette date, indiquez "off" (ou décochez l'option "Afficher la Date additionnelle" depuis vos paramètres du compte).
 "test" : "true" ou "false" - document test ou non (en savoir plus ici: https://aide.vosfactures.fr/15399051-Cr-er-un-Document-ou-Paiement-Test) 
 "category_id" : "" - ID ou Nom de la catégorie : le système va d'abord regarder si la valeur renseignée correspond à un n° ID d'une catégorie existante, et ensuite à un Nom d'une catégorie existante. Si aucune valeur ne correspond, le système va créer une  nouvelle catégorie.
@@ -359,7 +360,7 @@ Champ : `test` - Document Test
 
 ```
 
-Champ : `lang`
+Champ : `lang`- Langue du document 
 ```shell
 	"en" - Anglais
 	"ar" - Arabe
@@ -404,7 +405,7 @@ Champ : `lang`
 ```
 
 
-Champ : `income`- facture de vente ou d'achat
+Champ : `income`- Facture de vente ou d'achat
 ```shell
 	"1" - revenu (vente)
 	"0" - dépense (achat)
@@ -432,7 +433,7 @@ Champ : `status`- Etat (pour tous documents de facturation - vente et achat)
 	"accepted" - Accepté
 ```
 
-Champ : `status`- Statuts pour les dépenses électroniques</br>
+Champ : `status`- Statut des dépenses électroniques</br>
 Dans le cadre de la facturation électronique française, voici les états attribuables aux dépenses reçues/envoyées : 
 
 ```shell
@@ -446,12 +447,12 @@ Dans le cadre de la facturation électronique française, voici les états attri
 	"partial" - Payée (partiellement)
 	"paid" - Payée (en totalité)	
 ```
-Certains statuts doivent être envoyés avec un ou des motifs (`reasons`) identifiés par un code ou en cas de motif libre par la valeur "AUTRE" dont le texte doit être indiqué (`reasons_note`). Par exemple :
+Certains statuts doivent être envoyés obligatoirement avec un ou des motifs (`reasons`) identifiés par un code ou en cas de motif libre par la valeur "AUTRE" dont le texte doit être indiqué (`reasons_note`). Par exemple :
 ```shell
 { “status”: “part_approved”, “reasons”: “AUTRE,QTE_ERR”, “reason_note”: “autre raison” }
 ```
 
-Champ : `vat_type`- Type de TVA (e-facturation française)
+Champ : `vat_type`- Type de TVA (e-facturation française en cas de B2B)
 ```shell
 	"standard_rate" - Taux normal
 	"reverse_charge" - Autoliquidation
@@ -459,6 +460,14 @@ Champ : `vat_type`- Type de TVA (e-facturation française)
 	"export_outside_eu" - Exportation hors UE
 	"outside_vat_scope" - Non soumis à la TVA
 	"vat_exemption" - Exonération de TVA
+```
+A part le type "Taux normal", les autres types de TVA nécessitent l'envoi de codes VATEX au niveau des lignes de produits :</br> 
+```shell
+	"reverse_charge" -> codes "VATEX-EU-AE" ou "VATEX-FR-AE" uniquement
+	"intra_community_supply" -> code "VATEX-EU-IC" uniquement
+	"export_outside_eu" -> code "VATEX-EU-G" uniquement
+	"outside_vat_scope" -> codes VATEX à choisir parmi la liste
+	"vat_exemption" -> codes VATEX à choisir parmi la liste
 ```
 
 Champ : `discount_kind` - Type de réduction
