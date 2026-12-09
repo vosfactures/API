@@ -432,7 +432,7 @@ Champ : `status`- Etat (pour tous documents de facturation - vente et achat)
 	"accepted" - Accepté
 ```
 
-Champ : `status`- Statuts pour les dépenses électroniques (à venir)</br>
+Champ : `status`- Statuts pour les dépenses électroniques</br>
 Dans le cadre de la facturation électronique française, voici les états attribuables aux dépenses reçues/envoyées : 
 
 ```shell
